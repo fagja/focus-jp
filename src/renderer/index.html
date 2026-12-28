@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; img-src 'self' data:">
+    <title>Focus JP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="status-section">
+            <h2 id="status">未開始</h2>
+            <div id="timer" class="timer">25:00</div>
+        </div>
+
+        <div class="presets-section">
+            <button class="preset-btn" data-duration="25">25分</button>
+            <button class="preset-btn" data-duration="50">50分</button>
+            <button class="preset-btn custom">カスタム</button>
+        </div>
+
+        <div class="custom-time-section hidden">
+            <input type="number" id="custom-time" min="1" max="180" value="25">
+            <span>分</span>
+        </div>
+
+        <div class="block-section">
+            <h3>ブロック対象</h3>
+            <div class="block-options">
+                <label>
+                    <input type="checkbox" name="block-sns" checked>
+                    SNS（Twitter / Instagramなど）
+                </label>
+                <label>
+                    <input type="checkbox" name="block-video" checked>
+                    動画（YouTube / ニコニコ動画など）
+                </label>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button id="start-btn" class="primary-btn">フォーカス開始</button>
+            <button id="stop-btn" class="secondary-btn hidden">終了</button>
+        </div>
+
+        <div class="settings-section">
+            <button id="settings-btn" class="icon-btn">⚙️ 設定</button>
+        </div>
+    </div>
+    <script src="renderer.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "focus-jp",
+  "version": "1.0.0",
+  "description": "日本人向けの集中支援アプリケーション",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron . --trace-warnings --enable-logging",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "sudo-prompt": "^9.2.1"
+  },
+  "build": {
+    "appId": "com.focusjp.app",
+    "productName": "Focus JP",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "darkModeSupport": true,
+      "icon": "src/assets/icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "src/assets"
+    }
+  }
+}

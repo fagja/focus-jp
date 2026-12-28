@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; img-src 'self' data:">
+    <title>Focus JP - 設定</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .preferences-container {
+            padding: 24px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section h2 {
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .option {
+            margin-bottom: 16px;
+        }
+
+        .option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .version-info {
+            color: var(--text-color);
+            opacity: 0.7;
+            text-align: center;
+            margin-top: 32px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="preferences-container">
+        <div class="section">
+            <h2>一般</h2>
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="auto-launch">
+                    Mac起動時に自動で起動する
+                </label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>ブロック設定</h2>
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="use-hosts-file" checked>
+                    hostsファイルを使用してブロックする
+                </label>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>通知</h2>
+            <div class="option">
+                <label>
+                    <input type="checkbox" id="show-notifications" checked>
+                    セッション開始/終了時に通知を表示する
+                </label>
+            </div>
+        </div>
+
+        <div class="version-info">
+            <p>Focus JP v1.0.0</p>
+            <p><a href="#" id="license-link">ライセンス情報</a></p>
+        </div>
+    </div>
+    <script src="preferences.js"></script>
+</body>
+
+</html>
