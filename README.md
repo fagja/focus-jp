@@ -1,6 +1,8 @@
 # Focus JP
 
-A Japanese-language macOS menu bar prototype for setting aside time to work or study. Pick a 25-minute, 50-minute, or custom session and choose which categories of sites to pause.
+I built Focus JP as an independent Electron project to explore a small interaction on macOS. Can someone start a study session from the menu bar without switching away from their work?
+
+The Japanese-language interface offers 25-minute, 50-minute, and custom sessions. You can use the timer on its own or select groups of distracting sites to block.
 
 Macのメニューバーから集中時間を設定できる試作アプリです。タイマーだけでも使えます。
 
