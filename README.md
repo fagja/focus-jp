@@ -1,46 +1,31 @@
 # Focus JP
 
-Focus JPは、日本人Mac用户向けの集中支援アプリケーションです。シンプルなUIで、作業や学習に集中したい時間を設定し、SNSや動画サイトなどの気が散るサイトを一時的にブロックすることができます。
+A Japanese-language macOS menu bar prototype for setting aside time to work or study. Pick a 25-minute, 50-minute, or custom session and choose which categories of sites to pause.
 
-## 機能
+Macのメニューバーから集中時間を設定できる試作アプリです。タイマーだけでも使えます。
 
-- メニューバーから簡単にフォーカスセッションを開始/終了
-- プリセット時間（25分、50分）またはカスタム時間の設定
-- 日本の主要SNS・動画サイトのブロック機能
-- ダークモード対応
-- Mac起動時の自動起動設定
-- セッション開始/終了時の通知
+## Project status
 
-## インストール
+This is a development prototype. There is no packaged release. The site blocker edits `/etc/hosts` with administrator privileges, and an interrupted session may leave entries behind. The current Electron configuration also disables sandboxing.
 
-1. [リリースページ](https://github.com/yourusername/focus-jp/releases)から最新のdmgファイルをダウンロード
-2. ダウンロードしたdmgファイルを開き、アプリケーションフォルダにドラッグ＆ドロップ
-3. アプリケーションを起動し、システム環境設定からセキュリティの許可を行う
+**For a timer-only preview**, use an isolated development environment. Before starting a session, open settings, clear **hostsファイルを使用してブロックする**, and leave it off. The timer does not need administrator access.
 
-## 開発
+## How it works
 
-### 必要な環境
+| Component | Responsibility |
+| --- | --- |
+| [Menu bar and main process](src/main/main.js) | Creates the tray menu, stores preferences, and manages optional domain blocking. |
+| [Preload bridge](src/preload.js) | Connects the interface to the main process through Electron IPC. |
+| [Timer interface](src/renderer/renderer.js) | Handles duration presets, custom input, the countdown, and early stops. |
+| [Preferences](src/renderer/preferences.js) | Saves launch-at-login, blocking, and notification choices. |
 
-- Node.js 18以上
-- npm 8以上
+## Local development
 
-### セットアップ
+With Node.js and npm installed on macOS, run these commands in the project directory.
 
-```bash
-# リポジトリのクローン
-git clone https://github.com/yourusername/focus-jp.git
-cd focus-jp
-
-# 依存関係のインストール
-npm install
-
-# 開発モードで起動
+```sh
+npm ci
 npm run dev
-
-# ビルド
-npm run build
 ```
 
-## ライセンス
-
-MIT License - 詳細は[LICENSE](LICENSE)ファイルを参照してください。
+Before a public release, the main priorities are to restore sandboxing, recover cleanly after an unexpected quit, and cancel pending timers when a session ends early.
